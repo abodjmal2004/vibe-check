@@ -1,11 +1,12 @@
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { loadConfig } from '../src/config'
 import { ConfigError, lintText } from '../src/lint'
 import { formatGithub, formatJson, formatPretty } from '../src/report'
 import type { LintResult } from '../src/types'
 
-const configDir = new URL('./fixtures/config', import.meta.url).pathname
-const project = new URL('./fixtures/project', import.meta.url).pathname
+const configDir = fileURLToPath(new URL('./fixtures/config', import.meta.url))
+const project = fileURLToPath(new URL('./fixtures/project', import.meta.url))
 
 describe('loadConfig', () => {
   it('returns an empty config when no file exists', async () => {

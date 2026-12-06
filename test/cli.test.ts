@@ -1,9 +1,10 @@
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { parseArgs, run } from '../src/cli'
 
-const project = new URL('./fixtures/project', import.meta.url).pathname
-const clean = new URL('./fixtures/clean', import.meta.url).pathname
-const configDir = new URL('./fixtures/config', import.meta.url).pathname
+const project = fileURLToPath(new URL('./fixtures/project', import.meta.url))
+const clean = fileURLToPath(new URL('./fixtures/clean', import.meta.url))
+const configDir = fileURLToPath(new URL('./fixtures/config', import.meta.url))
 
 function createIO() {
   const out: string[] = []
