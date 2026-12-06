@@ -78,6 +78,10 @@ describe('formatPretty', () => {
 
     expect(output).toContain('No issues found')
   })
+
+  it('never emits escape codes when colors are disabled', () => {
+    expect(formatPretty(result, { color: false })).not.toContain('\u001B[')
+  })
 })
 
 describe('formatJson', () => {
