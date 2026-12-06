@@ -20,17 +20,19 @@ export function isSourceFile(file: string): boolean {
 
 /** Turn a plain directory into a glob that only walks source files. */
 function expandPattern(pattern: string): string {
-  if (/[*?[\]{}()!]/.test(pattern)) {
-    return pattern
+  const normalized = pattern.replace(/\\/g, '/')
+
+  if (/[*?[\]{}()!]/.test(normalized)) {
+    return normalized
   }
 
   const stats = statSync(resolve(pattern), { throwIfNoEntry: false })
 
   if (stats?.isDirectory()) {
-    return `${pattern.replace(/\/+$/, '')}/${DEFAULT_INCLUDE[0]}`
+    return `${normalized.replace(/\/+$/, '')}/${DEFAULT_INCLUDE[0]}`
   }
 
-  return pattern
+  return normalized
 }
 
 export const DEFAULT_IGNORE = [
