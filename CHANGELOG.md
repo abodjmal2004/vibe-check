@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-06
+
+### Added
+
+- CLI (`vibe-check`, `vibe-check lint`, `vibe-check rules`) with `--format pretty|json|github`, `--fail-on error|warn|never`, `--min-score`, `--config`, `--ignore`, `--max-files`, `--no-color` and `--list-rules`.
+- Import rules: `phantom-import`, `missing-relative-import`.
+- Code quality rules: `placeholder-code`, `empty-catch`, `debug-leftover`, `dead-branch`, `assignment-in-condition`, `ts-suppression`.
+- Test rules: `test-without-assertions` (including tautological assertions), `skipped-test`.
+- Security rule: `hardcoded-secret`.
+- Hygiene rule: `todo-marker`.
+- `vibe-check.config.json` support with per-rule severity and options.
+- Vibe score output (0–100) with error/warn/info weights.
+- Programmatic API: `lint`, `lintText`, `findFiles`, `normalizeConfig`.
+
+[Unreleased]: https://github.com/abodjmal2004/vibe-check/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/abodjmal2004/vibe-check/releases/tag/v0.1.0

@@ -1,0 +1,60 @@
+name: New rule
+description: Propose a rule that catches a real mistake AI assistants make.
+title: 'rule: '
+labels: [rule]
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Proposed rule id
+      description: Lowercase, kebab-case, describes the problem rather than the fix.
+      placeholder: duplicated-error-handler
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Default severity
+      options:
+        - error
+        - warn
+        - info
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Why is this a real problem?
+      description: Explain the bug or incident this rule would have prevented.
+    validations:
+      required: true
+  - type: textarea
+    id: bad
+    attributes:
+      label: Bad code
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: Good code
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: false_positives
+    attributes:
+      label: Known false positives
+      description: Cases where the pattern is legitimate and needs an option or an escape hatch.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing rules and issues first.
+          required: true
+        - label: This cannot be caught by an existing rule with an option.
+          required: true

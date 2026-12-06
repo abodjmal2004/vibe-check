@@ -1,0 +1,7 @@
+export { lint, lintText, findFiles, normalizeConfig, scoreOf, ConfigError, DEFAULT_INCLUDE, DEFAULT_IGNORE, SCORE_WEIGHTS } from './lint'
+export { loadConfig, CONFIG_FILE } from './config'
+export { format, formatPretty, formatJson, formatGithub } from './report'
+export type { Format } from './report'
+export { rules, ruleMap } from './rules'
+export type { Rule, RuleContext } from './rules'
+export type { Diagnostic, FileResult, LintResult, LintOptions, Severity, VibeCheckConfig, RuleSetting } from './types'

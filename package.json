@@ -1,0 +1,64 @@
+{
+  "name": "vibe-check",
+  "version": "0.1.0",
+  "description": "Catch AI-generated slop in your codebase: phantom imports, placeholder code, empty tests and more.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "vibe-check": "./dist/bin.js"
+  },
+  "exports": {
+    "./cli": {
+      "types": "./dist/cli.d.ts",
+      "import": "./dist/cli.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "lint",
+    "linter",
+    "ai",
+    "ai-generated",
+    "code-quality",
+    "cli",
+    "static-analysis",
+    "vibe-coding",
+    "slop"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "pnpm build && node dist/bin.js src test --fail-on never",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "dependencies": {
+    "oxc-parser": "^0.117.0",
+    "picocolors": "^1.1.1",
+    "tinyglobby": "^0.2.15"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

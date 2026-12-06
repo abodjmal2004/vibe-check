@@ -1,0 +1,7 @@
+{
+  "rules": {
+    "debug-leftover": "off"
+  },
+  "failOn": "warn",
+  "minScore": 50
+}

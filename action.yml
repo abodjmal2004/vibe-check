@@ -1,0 +1,52 @@
+name: vibe-check
+description: Catch AI-generated slop (phantom imports, placeholder code, empty tests, leaked secrets) in your repository.
+author: Abd Alrahman Shohada
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  paths:
+    description: Space separated list of files or directories to lint.
+    required: false
+    default: '.'
+  fail-on:
+    description: Severity that fails the job. One of error, warn, never.
+    required: false
+    default: 'error'
+  min-score:
+    description: Fail when the vibe score is below this value (0 disables the check).
+    required: false
+    default: '0'
+  version:
+    description: Version of vibe-check to run.
+    required: false
+    default: 'latest'
+  format:
+    description: Output format. github prints inline annotations, pretty prints a report.
+    required: false
+    default: 'github'
+  args:
+    description: Extra arguments passed to vibe-check.
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Run vibe-check
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_FAIL_ON: ${{ inputs['fail-on'] }}
+        INPUT_MIN_SCORE: ${{ inputs['min-score'] }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_ARGS: ${{ inputs.args }}
+      run: |
+        set -euo pipefail
+        npx --yes "vibe-check@${INPUT_VERSION}" $INPUT_PATHS \
+          --format "$INPUT_FORMAT" \
+          --fail-on "$INPUT_FAIL_ON" \
+          --min-score "$INPUT_MIN_SCORE" \
+          $INPUT_ARGS

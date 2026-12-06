@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest a rule, an option, a formatter or an integration.
+title: 'feat: '
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change is this?
+      options:
+        - New rule
+        - New option for an existing rule
+        - CLI or configuration
+        - Output format or report
+        - GitHub Action or CI integration
+        - Editor or AI assistant integration
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What kind of broken code slips through today?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Example code that should be reported
+      render: ts
+    validations:
+      required: false
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed behavior
+      description: What should the message say? Should it be error, warn or info?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
