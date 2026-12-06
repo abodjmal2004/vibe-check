@@ -3,59 +3,52 @@ import type { Diagnostic, LintResult } from './types'
 
 export type Format = 'pretty' | 'json' | 'github'
 
+type Colors = ReturnType<typeof pc.createColors>
+
 const LABELS = {
   error: 'error',
   warn: 'warning',
   info: 'info'
 } as const
 
-function colorize(severity: Diagnostic['severity'], text: string): string {
+function colorize(c: Colors, severity: Diagnostic['severity'], text: string): string {
   if (severity === 'error') {
-    return pc.red(text)
+    return c.red(text)
   }
 
   if (severity === 'warn') {
-    return pc.yellow(text)
+    return c.yellow(text)
   }
 
-  return pc.blue(text)
+  return c.blue(text)
 }
 
-function vibeLabel(score: number): string {
-  if (score >= 90) {
-    return pc.green('clean')
-  }
-
+function vibeLabel(c: Colors, score: number): string {
   if (score >= 70) {
-    return pc.green('decent')
+    return c.green(score >= 90 ? 'clean' : 'decent')
   }
 
   if (score >= 50) {
-    return pc.yellow('questionable')
+    return c.yellow('questionable')
   }
 
-  if (score >= 25) {
-    return pc.red('suspicious')
-  }
-
-  return pc.red('slop')
+  return c.red(score >= 25 ? 'suspicious' : 'slop')
 }
 
-function bar(score: number, width = 20): string {
+function bar(c: Colors, score: number, width = 20): string {
   const filled = Math.round((score / 100) * width)
-  const empty = width - filled
   const filledBar = '█'.repeat(filled)
-  const emptyBar = '░'.repeat(empty)
+  const emptyBar = '░'.repeat(width - filled)
 
   if (score >= 70) {
-    return pc.green(filledBar) + pc.dim(emptyBar)
+    return c.green(filledBar) + c.dim(emptyBar)
   }
 
   if (score >= 40) {
-    return pc.yellow(filledBar) + pc.dim(emptyBar)
+    return c.yellow(filledBar) + c.dim(emptyBar)
   }
 
-  return pc.red(filledBar) + pc.dim(emptyBar)
+  return c.red(filledBar) + c.dim(emptyBar)
 }
 
 function truncate(text: string, max: number): string {
@@ -64,10 +57,7 @@ function truncate(text: string, max: number): string {
 
 /** Human readable output. */
 export function formatPretty(result: LintResult, options: { color?: boolean } = {}): string {
-  if (options.color === false) {
-    pc.createColors(false)
-  }
-
+  const c = pc.createColors(options.color ?? pc.isColorSupported)
   const lines: string[] = []
 
   for (const file of result.files) {
@@ -75,17 +65,17 @@ export function formatPretty(result: LintResult, options: { color?: boolean } = 
       continue
     }
 
-    lines.push(pc.bold(pc.underline(file.file)))
+    lines.push(c.bold(c.underline(file.file)))
 
     for (const diagnostic of file.diagnostics) {
-      const position = pc.dim(`${diagnostic.line}:${diagnostic.column}`.padEnd(8))
-      const severity = colorize(diagnostic.severity, LABELS[diagnostic.severity].padEnd(7))
-      const rule = pc.dim(diagnostic.ruleId.padEnd(24))
+      const position = c.dim(`${diagnostic.line}:${diagnostic.column}`.padEnd(8))
+      const severity = colorize(c, diagnostic.severity, LABELS[diagnostic.severity].padEnd(7))
+      const rule = c.dim(diagnostic.ruleId.padEnd(24))
 
       lines.push(`  ${position} ${severity} ${rule} ${diagnostic.message}`)
 
       if (diagnostic.help) {
-        lines.push(`  ${' '.repeat(8)} ${pc.dim('→')} ${pc.dim(truncate(diagnostic.help, 140))}`)
+        lines.push(`  ${' '.repeat(8)} ${c.dim('→')} ${c.dim(truncate(diagnostic.help, 140))}`)
       }
     }
 
@@ -97,18 +87,18 @@ export function formatPretty(result: LintResult, options: { color?: boolean } = 
   const filesWithFindings = result.files.filter(file => file.diagnostics.length > 0).length
 
   if (total === 0) {
-    lines.push(pc.green(`✔ No issues found in ${result.files.length} ${result.files.length === 1 ? 'file' : 'files'}.`))
+    lines.push(c.green(`✔ No issues found in ${result.files.length} ${result.files.length === 1 ? 'file' : 'files'}.`))
   } else {
     const summary = [
-      error > 0 ? pc.red(`${error} ${error === 1 ? 'error' : 'errors'}`) : undefined,
-      warn > 0 ? pc.yellow(`${warn} ${warn === 1 ? 'warning' : 'warnings'}`) : undefined,
-      info > 0 ? pc.blue(`${info} info`) : undefined
-    ].filter(Boolean).join(pc.dim(', '))
+      error > 0 ? c.red(`${error} ${error === 1 ? 'error' : 'errors'}`) : undefined,
+      warn > 0 ? c.yellow(`${warn} ${warn === 1 ? 'warning' : 'warnings'}`) : undefined,
+      info > 0 ? c.blue(`${info} info`) : undefined
+    ].filter(Boolean).join(c.dim(', '))
 
-    lines.push(`${pc.bold('✖')} ${summary} ${pc.dim(`in ${filesWithFindings} of ${result.files.length} files`)}`)
+    lines.push(`${c.bold('✖')} ${summary} ${c.dim(`in ${filesWithFindings} of ${result.files.length} files`)}`)
   }
 
-  lines.push(`${bar(result.score)} ${pc.bold(`${result.score}/100`)} ${pc.dim('vibe score')} ${pc.dim('·')} ${vibeLabel(result.score)}`)
+  lines.push(`${bar(c, result.score)} ${c.bold(`${result.score}/100`)} ${c.dim('vibe score')} ${c.dim('·')} ${vibeLabel(c, result.score)}`)
 
   return lines.join('\n')
 }
