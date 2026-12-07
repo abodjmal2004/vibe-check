@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/vibe-check-cli"><img alt="npm version" src="https://img.shields.io/npm/v/vibe-check-cli?color=0ea5e9&label=npm"></a>
-  <a href="https://www.npmjs.com/package/vibe-check-cli"><img alt="npm downloads" src="https://img.shields.io/npm/dm/vibe-check-cli?color=0ea5e9"></a>
+  <a href="https://www.npmjs.com/package/vibe-check-lint"><img alt="npm version" src="https://img.shields.io/npm/v/vibe-check-lint?color=0ea5e9&label=npm"></a>
+  <a href="https://www.npmjs.com/package/vibe-check-lint"><img alt="npm downloads" src="https://img.shields.io/npm/dm/vibe-check-lint?color=0ea5e9"></a>
   <a href="https://github.com/abodjmal2004/vibe-check/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/abodjmal2004/vibe-check/ci.yml?branch=main&label=CI"></a>
-  <a href="https://github.com/abodjmal2004/vibe-check/blob/main/LICENSE"><img alt="license" src="https://img.shields.io/npm/l/vibe-check-cli?color=blue"></a>
-  <a href="https://nodejs.org"><img alt="node" src="https://img.shields.io/node/v/vibe-check-cli?color=success"></a>
+  <a href="https://github.com/abodjmal2004/vibe-check/blob/main/LICENSE"><img alt="license" src="https://img.shields.io/npm/l/vibe-check-lint?color=blue"></a>
+  <a href="https://nodejs.org"><img alt="node" src="https://img.shields.io/node/v/vibe-check-lint?color=success"></a>
 </p>
 
 ---
@@ -23,7 +23,7 @@ AI coding assistants are great at producing code that **looks** right: it compil
 `vibe-check` is a fast, deterministic linter for exactly those smells. No AI inside, no network calls, no telemetry: just an AST, a set of opinions and a score.
 
 ```bash
-npx vibe-check-cli
+npx vibe-check-lint
 ```
 
 ```
@@ -65,15 +65,15 @@ Reviewing generated code is different from reviewing human code. The model is ra
 
 ```bash
 # Run it once
-npx vibe-check-cli
+npx vibe-check-lint
 
 # Or add it to the project
-npm install -D vibe-check-cli
-pnpm add -D vibe-check-cli
-yarn add -D vibe-check-cli
+npm install -D vibe-check-lint
+pnpm add -D vibe-check-lint
+yarn add -D vibe-check-lint
 ```
 
-Requires Node.js 20 or newer. The package is published as `vibe-check-cli` because the name `vibe-check` is too close to an existing package on the registry; the command it installs is still `vibe-check`.
+Requires Node.js 20 or newer. The package is published as `vibe-check-lint` because the name `vibe-check` is too close to an existing package on the registry; the command it installs is still `vibe-check`.
 
 ## Try it in 30 seconds
 
@@ -198,7 +198,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npx vibe-check-cli --format github
+      - run: npx vibe-check-lint --format github
 ```
 
 With `--format github`, every finding becomes an annotation on the pull request diff.
@@ -206,7 +206,7 @@ With `--format github`, every finding becomes an annotation on the pull request 
 ### Any other CI
 
 ```bash
-npx vibe-check-cli --fail-on warn --min-score 80
+npx vibe-check-lint --fail-on warn --min-score 80
 ```
 
 ## Programmatic API
