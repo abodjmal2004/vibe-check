@@ -45,7 +45,7 @@ runs:
         INPUT_ARGS: ${{ inputs.args }}
       run: |
         set -euo pipefail
-        npx --yes "vibe-check@${INPUT_VERSION}" $INPUT_PATHS \
+        npx --yes "vibe-check-cli@${INPUT_VERSION}" $INPUT_PATHS \
           --format "$INPUT_FORMAT" \
           --fail-on "$INPUT_FAIL_ON" \
           --min-score "$INPUT_MIN_SCORE" \
