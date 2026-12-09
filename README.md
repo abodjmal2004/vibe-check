@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="vibe-check" width="100%"></p>
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/abodjmal2004/vibe-check/main/.github/banner.svg" alt="vibe-check" width="640">
 </p>
