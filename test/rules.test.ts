@@ -1,8 +1,9 @@
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { lintText } from '../src/lint'
 import type { Diagnostic, VibeCheckConfig } from '../src/types'
 
-const cwd = new URL('./fixtures/project', import.meta.url).pathname
+const cwd = fileURLToPath(new URL('./fixtures/project', import.meta.url))
 
 function lint(code: string, options: { filename?: string, config?: VibeCheckConfig } = {}): Diagnostic[] {
   return lintText(code, { cwd, filename: options.filename ?? 'src/file.ts', config: options.config }).diagnostics

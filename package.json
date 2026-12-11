@@ -1,11 +1,19 @@
 {
-  "name": "vibe-check",
-  "version": "0.1.0",
+  "name": "vibe-check-lint",
+  "version": "1.0.0",
   "description": "Catch AI-generated slop in your codebase: phantom imports, placeholder code, empty tests and more.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abodjmal2004/vibe-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abodjmal2004/vibe-check/issues"
+  },
+  "homepage": "https://github.com/abodjmal2004/vibe-check#readme",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "vibe-check": "./dist/bin.js"
+    "vibe-check": "dist/bin.js"
   },
   "exports": {
     "./cli": {
@@ -56,9 +64,5 @@
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
-  }
+  "packageManager": "pnpm@12.26.0"
 }

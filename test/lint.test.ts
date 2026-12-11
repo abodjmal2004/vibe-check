@@ -1,8 +1,9 @@
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { ConfigError, findFiles, lint, lintText, normalizeConfig, scoreOf } from '../src/lint'
 
-const project = new URL('./fixtures/project', import.meta.url).pathname
-const clean = new URL('./fixtures/clean', import.meta.url).pathname
+const project = fileURLToPath(new URL('./fixtures/project', import.meta.url))
+const clean = fileURLToPath(new URL('./fixtures/clean', import.meta.url))
 
 describe('normalizeConfig', () => {
   it('applies defaults', () => {

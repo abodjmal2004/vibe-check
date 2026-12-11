@@ -1,10 +1,11 @@
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { lint } from '../src/index'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const sloppy = `${root}examples/sloppy`
-const clean = `${root}examples/clean`
+const sloppy = join(root, 'examples/sloppy')
+const clean = join(root, 'examples/clean')
 
 describe('examples', () => {
   it('reports every smell in the sloppy example', async () => {

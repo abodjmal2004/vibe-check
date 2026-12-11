@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-07
+
+First stable release.
+
+### Added
+
+- Inline suppression directives: `vibe-check-disable-next-line` and `vibe-check-disable`, optionally restricted to a list of rule ids.
+- `examples/sloppy` and `examples/clean`, two versions of the same order service, with a regression test that keeps them honest.
+- A composite GitHub Action (`action.yml`) with `paths`, `fail-on`, `min-score`, `format` and `args` inputs.
+- CI on Ubuntu, macOS and Windows with Node 20, 22 and 24, CodeQL analysis and Dependabot updates.
+
+### Fixed
+
+- The pretty formatter ignored `color: false` and used the detected terminal support instead.
+- Directory arguments are expanded to source files only, so `package.json` files are no longer parsed as JavaScript.
+- Windows paths are normalized before globbing, and `node_modules` lookups work with backslash separators.
+
+### Changed
+
+- The package is published as `vibe-check-lint` because the names `vibe-check` and `vibe-check-cli` are too close to existing packages. The installed command is still `vibe-check`.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added
@@ -20,5 +41,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Vibe score output (0–100) with error/warn/info weights.
 - Programmatic API: `lint`, `lintText`, `findFiles`, `normalizeConfig`.
 
-[Unreleased]: https://github.com/abodjmal2004/vibe-check/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/abodjmal2004/vibe-check/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/abodjmal2004/vibe-check/releases/tag/v1.0.0
 [0.1.0]: https://github.com/abodjmal2004/vibe-check/releases/tag/v0.1.0
