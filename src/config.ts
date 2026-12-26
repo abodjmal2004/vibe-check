@@ -1,10 +1,44 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { dirname, resolve } from 'node:path'
 import { ConfigError } from './lint'
 import type { VibeCheckConfig } from './types'
 
 export const CONFIG_FILE = 'vibe-check.config.json'
+
+/** Locate the nearest manifest without needing to parse it or read higher packages. */
+function configDirectory(cwd: string): string {
+  let dir = resolve(cwd)
+
+  while (!existsSync(resolve(dir, 'package.json'))) {
+    const parent = dirname(dir)
+    if (parent === dir) return cwd
+    dir = parent
+  }
+
+  return dir
+}
+
+export async function initConfig(cwd: string): Promise<string> {
+  const file = resolve(configDirectory(cwd), CONFIG_FILE)
+  const starter = {
+    $comment: 'Add file patterns to ignore. Set individual rules to off, info, warn or error. Choose error, warn or never for failOn.',
+    ignore: [],
+    rules: {},
+    failOn: 'error'
+  }
+
+  try {
+    await writeFile(file, JSON.stringify(starter, null, 2) + '\n', { flag: 'wx' })
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'EEXIST') {
+      throw new ConfigError(`Configuration file already exists: ${file}`)
+    }
+    throw new ConfigError(`Cannot create ${file}: ${(error as Error).message}`)
+  }
+
+  return file
+}
 
 /**
  * Load `vibe-check.config.json` from the working directory, or from an

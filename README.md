@@ -109,6 +109,7 @@ vibe-check --list-rules             # print every rule
 | `--fail-on <error\|warn\|never>` | Severity that makes the command exit with code `1`. | `error` |
 | `--min-score <0-100>` | Also fail when the score is below this value. | – |
 | `--config <path>` | Configuration file. | `vibe-check.config.json` |
+| `--init` | Create a starter configuration and print its path. | – |
 | `--ignore <patterns>` | Extra glob patterns to ignore, comma separated. Repeatable. | – |
 | `--max-files <number>` | Stop after linting this many files. | no limit |
 | `--no-color` | Disable colors. | auto |
@@ -138,7 +139,9 @@ The **vibe score** starts at 100 and subtracts 10 per error, 4 per warning and 1
 
 ## Configuration
 
-Create `vibe-check.config.json` at the root of your project:
+Run `vibe-check --init` to create `vibe-check.config.json` beside the nearest `package.json`, or in the current directory if none is found. The command prints the path and refuses to overwrite an existing file. The starter uses a `$comment` field for guidance so it stays valid JSON.
+
+Run `vibe-check` from the directory containing the config or pass its path with `--config`. Here is an example configuration:
 
 ```json
 {

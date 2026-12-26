@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import pc from 'picocolors'
-import { loadConfig } from './config'
+import { initConfig, loadConfig } from './config'
 import { ConfigError, lint, normalizeConfig } from './lint'
 import { format } from './report'
 import type { Format } from './report'
@@ -25,6 +25,7 @@ interface ParsedArgs {
   maxFiles?: number
   color?: boolean
   help: boolean
+  init: boolean
   version: boolean
   listRules: boolean
 }
@@ -54,6 +55,7 @@ export function parseArgs(argv: string[]): ParsedArgs {
     patterns: [],
     ignore: [],
     help: false,
+    init: false,
     version: false,
     listRules: false
   }
@@ -75,6 +77,10 @@ export function parseArgs(argv: string[]): ParsedArgs {
         break
       case '--list-rules':
         parsed.listRules = true
+        break
+      case '--init':
+        if (inlineValue !== undefined) throw new UsageError('--init does not take a value.')
+        parsed.init = true
         break
       case '--format': {
         const value = take()
@@ -155,6 +161,7 @@ Options:
   --fail-on <error|warn|never>   Severity that makes the command exit with code 1. (default: error)
   --min-score <0-100>            Also fail when the vibe score is below this value.
   --config <path>                Configuration file. (default: vibe-check.config.json)
+  --init                         Create a starter config beside the nearest package.json or in the current directory.
   --ignore <patterns>            Extra glob patterns to ignore, comma separated. Can be repeated.
   --max-files <number>           Stop after linting this many files. (default: no limit)
   --no-color                     Disable colors.
@@ -209,6 +216,12 @@ export async function run(argv: string[], io: Partial<CliIO> = {}): Promise<numb
   const color = args.color ?? (io.color ?? pc.isColorSupported)
 
   try {
+    if (args.init) {
+      const file = await initConfig(cwd)
+      stdout(`Created ${file}\n`)
+      return 0
+    }
+
     const fileConfig = await loadConfig(cwd, args.config)
 
     const options: LintOptions = {
