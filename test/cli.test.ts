@@ -1,6 +1,16 @@
+import { existsSync } from 'node:fs'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { parseArgs, run } from '../src/cli'
+import { CONFIG_FILE, loadConfig } from '../src/config'
+
+vi.mock('node:fs', async (importOriginal) => {
+  const fs = await importOriginal<typeof import('node:fs')>()
+  return { ...fs, existsSync: vi.fn(fs.existsSync) }
+})
 
 const project = fileURLToPath(new URL('./fixtures/project', import.meta.url))
 const clean = fileURLToPath(new URL('./fixtures/clean', import.meta.url))
@@ -37,6 +47,61 @@ describe('parseArgs', () => {
     expect(() => parseArgs(['--min-score', '200'])).toThrow()
     expect(() => parseArgs(['--nope'])).toThrow()
     expect(() => parseArgs(['--format'])).toThrow()
+    expect(() => parseArgs(['--init=false'])).toThrow()
+  })
+})
+
+describe('--init', () => {
+  async function tempProject() {
+    const dir = await mkdtemp(join(tmpdir(), 'vibe-check-'))
+    onTestFinished(() => rm(dir, { recursive: true, force: true }))
+    return dir
+  }
+
+  it('creates a usable starter config beside the nearest package.json', async () => {
+    const root = await tempProject()
+    const pkg = join(root, 'packages', 'app')
+    const cwd = join(pkg, 'src')
+    await mkdir(cwd, { recursive: true })
+    await writeFile(join(root, 'package.json'), '{}')
+    await writeFile(join(pkg, 'package.json'), '{}')
+    const { io, out } = createIO()
+
+    expect(await run(['--init'], { ...io, cwd })).toBe(0)
+    expect(out.join('')).toContain(join(pkg, CONFIG_FILE))
+    expect(await loadConfig(pkg)).toMatchObject({
+      $comment: expect.stringContaining('rules'),
+      ignore: [],
+      rules: {},
+      failOn: 'error'
+    })
+    expect(await run([], { ...io, cwd: pkg })).toBe(0)
+  })
+
+  it('uses the working directory when there is no package.json', async () => {
+    const cwd = await tempProject()
+    const { io, out } = createIO()
+
+    // The host's temporary directory may itself be inside a package.
+    await vi.mocked(existsSync).withImplementation(() => false, async () => {
+      expect(await run(['--init'], { ...io, cwd })).toBe(0)
+    })
+    expect(out.join('')).toContain(join(cwd, CONFIG_FILE))
+    expect(await loadConfig(cwd)).toHaveProperty('rules')
+  })
+
+  it('refuses to overwrite an existing config even if it is invalid', async () => {
+    const cwd = await tempProject()
+    const file = join(cwd, CONFIG_FILE)
+    await writeFile(join(cwd, 'package.json'), '{}')
+    await writeFile(file, 'work in progress')
+    const { io, err, out } = createIO()
+
+    expect(await run(['--init'], { ...io, cwd })).toBe(2)
+    expect(err.join('')).toContain(file)
+    expect(err.join('')).toContain('already exists')
+    expect(out).toEqual([])
+    expect(await readFile(file, 'utf8')).toBe('work in progress')
   })
 })
 
@@ -47,6 +112,7 @@ describe('run', () => {
 
     expect(code).toBe(0)
     expect(out.join('')).toContain('Usage:')
+    expect(out.join('')).toContain('--init')
   })
 
   it('prints the version', async () => {
