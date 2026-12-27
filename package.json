@@ -1,6 +1,6 @@
 {
   "name": "vibe-check-lint",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Catch AI-generated slop in your codebase: phantom imports, placeholder code, empty tests and more.",
   "repository": {
     "type": "git",

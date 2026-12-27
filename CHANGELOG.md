@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-27
+
+### Added
+
+- `vibe-check --init` creates a starter `vibe-check.config.json` next to the nearest `package.json` (or in the current directory) and never overwrites an existing file. Thanks [@stefanraito](https://github.com/stefanraito) for [#15](https://github.com/abodjmal2004/vibe-check/pull/15)!
+
 ## [1.0.0] - 2026-12-07
 
 First stable release.
